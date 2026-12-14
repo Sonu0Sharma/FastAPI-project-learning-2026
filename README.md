@@ -9,8 +9,10 @@ Hands-on exploration of backend API development with FastAPI, Pydantic, SQLAlche
   <img src="https://img.shields.io/badge/license-MIT-green" alt="License" />
 </p>
 
-| [💻 GitHub Repository](https://github.com/Sonu0Sharma/FastAPI-project-learning-2026) | [📝 Blog](https://medium.com/@sonusharmaofficial01mail/from-a-plain-python-list-to-postgresql-what-i-learned-building-my-first-fastapi-backend-ea6d908c36d7) |
+| Resource | Link |
 |---|---|
+| 1. 💻 GitHub Repository | [Link](https://github.com/Sonu0Sharma/FastAPI-project-learning-2026) |
+| 2. 📝 Medium Article | [Link](https://medium.com/@sonusharmaofficial01mail/from-a-plain-python-list-to-postgresql-what-i-learned-building-my-first-fastapi-backend-ea6d908c36d7) |
 
 > **Context:** This repository documents my hands-on exploration of FastAPI for Python backend development, chosen because it integrates naturally with Python and machine learning workflows. The focus is on building familiarity through practice — the code here reflects a learning process, not a finished product.
 
