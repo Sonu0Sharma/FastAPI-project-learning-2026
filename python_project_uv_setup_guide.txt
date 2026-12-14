@@ -1,0 +1,144 @@
+What happens when you create another Python project?
+You can follow almost the same workflow.
+
+For example, suppose you create a project named my_new_project.
+
+/======================================
+uv init my_new_project
+cd my_new_project
+uv sync
+/======================================
+
+
+This creates a .venv inside my_new_project.
+
+Then:
+1. Open my_new_project as a folder in VS Code.
+2. Press Cmd + Shift + P.
+3. Select Python: Select Interpreter.
+4. Choose my_new_project/.venv/bin/python.
+
+
+Now VS Code remembers that project's interpreter and automatically activates it in new integrated terminals.
+
+
+/======================================/======================================/======================================
+
+
+
+
+/================================
+1. BACKEND (FastAPI)
+/================================
+
+Open Terminal 1:
+/===============COMMAND=================
+cd ~/Desktop/learn_FastAPI_2026/Sprint_1/practice_project_1
+uv run uvicorn main:app --reload
+/================================
+
+Backend:
+/===============OPEN LINKS IN BROWSER=================
+- API: http://localhost:8000
+- API documentation: http://localhost:8000/docs
+/================================
+
+
+
+
+/================================
+1. FRONTEND (React)
+/================================
+
+Open Terminal 2:  (navigate to frontend folder)
+/===============COMMAND=================
+cd ~/Desktop/learn_FastAPI_2026/Sprint_1/practice_project_1/frontend
+npm start
+/================================
+
+Frontend:
+/===============OPEN LINKS IN BROWSER=================
+- http://localhost:3000
+/================================
+
+
+
+
+/======================================/======================================/======================================
+
+
+
+
+/================================
+VSCODE SETTINGS FOLDER WITH INSTRUCTION FOR FUTURE PROJECTS (TEMPLATE)
+/================================
+
+
+0. navigate to the project root folder in terminal
+1. create a folder name -    .vscode
+2. inside this folder create a file name -    settings.json
+3. paste this code :
+
+/===============JSON CODE=================
+
+{
+    "python-envs.defaultEnvManager": "ms-python.python:uv",
+    "python-envs.alwaysUseUv": true,
+    "python-envs.terminal.autoActivationType": "command",
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv"
+}
+
+/================================
+
+
+## What each setting does:
+Setting	                   Purpose
+defaultEnvManager -	       Prefers uv when VS Code creates/manages an environment.
+alwaysUseUv -	           Uses uv for environment creation and package installation when available.
+autoActivationType -	   Automatically activates the selected environment in new VS Code terminals.
+defaultInterpreterPath -   Tells VS Code to look for the project's .venv environment.
+
+
+## One important limitation: 
+python.defaultInterpreterPath is a default for a workspace that hasn't already had an interpreter selected. 
+If VS Code has remembered a different interpreter for that workspace, 
+you may need to select the new .venv once using Python: Select Interpreter.
+
+
+## How you'll know packages are going to the right place?
+
+/===============COMMAND=================
+uv run python -c "import sys; print(sys.executable)"
+/================================
+
+It should show a path ending in:
+/===============OUTPUT=================
+practice_project_1/.venv/bin/python
+/================================
+
+
+
+
+/======================================/======================================/======================================
+
+
+
+
+
+/================================
+Useful PostgreSQL service commands (TERMINAL)
+/================================
+
+
+Command	                                        Purpose
+brew services start postgresql@18	            Start PostgreSQL
+brew services stop postgresql@18	            Stop PostgreSQL
+brew services restart postgresql@18	            Restart PostgreSQL
+brew services list	                            Check service status
+psql --version	                                Check installed PostgreSQL client version
+
+
+One important distinction:
+- brew services stop ---> stops the PostgreSQL server.
+- It does not uninstall PostgreSQL or delete your databases.
+- Starting it again will make your existing databases accessible.
